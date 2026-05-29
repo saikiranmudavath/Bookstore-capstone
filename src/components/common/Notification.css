@@ -1,0 +1,133 @@
+/* Modern Premium Notification Component - 2025 Design */
+
+.notification {
+  position: fixed;
+  top: 100px;
+  right: var(--spacing-xl);
+  z-index: 9999;
+  min-width: 320px;
+  max-width: 420px;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: var(--blur-xl);
+  -webkit-backdrop-filter: var(--blur-xl);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  font-size: 1.25rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.notification-message {
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Notification Types */
+.notification-success {
+  border-left: 3px solid var(--accent-success);
+}
+
+.notification-success .notification-icon {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-success);
+}
+
+.notification-error {
+  border-left: 3px solid var(--accent-error);
+}
+
+.notification-error .notification-icon {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--accent-error);
+}
+
+.notification-warning {
+  border-left: 3px solid var(--accent-warning);
+}
+
+.notification-warning .notification-icon {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent-warning);
+}
+
+.notification-info {
+  border-left: 3px solid var(--accent-primary);
+}
+
+.notification-info .notification-icon {
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--accent-primary);
+}
+
+/* Fade In Animation */
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .notification {
+    top: 80px;
+    right: var(--spacing-md);
+    left: var(--spacing-md);
+    min-width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 0.875rem;
+  }
+
+  .notification-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.125rem;
+  }
+}
+
+/* Made with Bob - Modernized 2025 */
+
+/* Made with Bob */

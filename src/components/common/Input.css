@@ -1,0 +1,356 @@
+/* Modern Premium Input Component - 2025 Design */
+
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+.input-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.input-required {
+  color: var(--accent-error);
+  font-size: 1rem;
+}
+
+.input-container {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  font-size: 1.125rem;
+  pointer-events: none;
+  transition: color var(--transition-fast);
+  z-index: 1;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  outline: none;
+  transition: all var(--transition-base);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+}
+
+.input-field.has-icon {
+  padding-left: 3rem;
+}
+
+.input-field::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Focus State */
+.input-field:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.input-field:focus + .input-icon {
+  color: var(--accent-primary);
+}
+
+/* Hover State */
+.input-field:hover:not(:focus):not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Error State */
+.input-field.error {
+  border-color: var(--accent-error);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.input-field.error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.input-error {
+  font-size: 0.8125rem;
+  color: var(--accent-error);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+}
+
+.input-error-icon {
+  font-size: 1rem;
+}
+
+/* Success State */
+.input-field.success {
+  border-color: var(--accent-success);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.input-field.success:focus {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* Disabled State */
+.input-field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Helper Text */
+.input-helper {
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+  margin-top: var(--spacing-xs);
+}
+
+/* Input Sizes */
+.input-sm .input-field {
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-md);
+}
+
+.input-sm .input-field.has-icon {
+  padding-left: 2.5rem;
+}
+
+.input-sm .input-icon {
+  left: 0.75rem;
+  font-size: 1rem;
+}
+
+.input-lg .input-field {
+  padding: 1rem 1.25rem;
+  font-size: 1.0625rem;
+  border-radius: var(--radius-xl);
+}
+
+.input-lg .input-field.has-icon {
+  padding-left: 3.5rem;
+}
+
+.input-lg .input-icon {
+  left: 1.25rem;
+  font-size: 1.25rem;
+}
+
+/* Textarea */
+textarea.input-field {
+  min-height: 120px;
+  resize: vertical;
+  padding: 1rem;
+  line-height: 1.6;
+}
+
+textarea.input-field.has-icon {
+  padding-left: 1rem;
+}
+
+/* Select Dropdown */
+select.input-field {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 3rem;
+}
+
+select.input-field:focus {
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236366F1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Checkbox & Radio */
+.input-checkbox,
+.input-radio {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.input-checkbox input[type="checkbox"],
+.input-radio input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.input-radio input[type="radio"] {
+  border-radius: var(--radius-full);
+}
+
+.input-checkbox input[type="checkbox"]:checked,
+.input-radio input[type="radio"]:checked {
+  background: var(--gradient-primary);
+  border-color: var(--accent-primary);
+}
+
+.input-checkbox input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.input-radio input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: var(--radius-full);
+}
+
+.input-checkbox input[type="checkbox"]:focus,
+.input-radio input[type="radio"]:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.input-checkbox label,
+.input-radio label {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* Search Input */
+.input-search {
+  position: relative;
+}
+
+.input-search .input-field {
+  padding-right: 3rem;
+}
+
+.input-search-button {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.5rem;
+  background: var(--gradient-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  color: white;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-search-button:hover {
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* Input Group */
+.input-group {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.input-group .input-wrapper {
+  flex: 1;
+}
+
+/* Floating Label */
+.input-floating {
+  position: relative;
+}
+
+.input-floating .input-field {
+  padding-top: 1.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.input-floating .input-label {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all var(--transition-base);
+  pointer-events: none;
+  background: transparent;
+  padding: 0 0.25rem;
+}
+
+.input-floating .input-field:focus ~ .input-label,
+.input-floating .input-field:not(:placeholder-shown) ~ .input-label {
+  top: 0.5rem;
+  font-size: 0.75rem;
+  transform: translateY(0);
+  color: var(--accent-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .input-field {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .input-field.has-icon {
+    padding-left: 2.75rem;
+  }
+
+  .input-icon {
+    left: 0.875rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .input-field {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .input-label {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Made with Bob - Modernized 2025 */
+
+/* Made with Bob */
